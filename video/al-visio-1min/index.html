@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AL VISIO Podcast — 60s YouTube Video</title>
+  <style>
+    :root {
+      --blue: #06a7ff;
+      --cyan: #5fe7ff;
+      --dark: #030912;
+      --white: #f7fbff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #000;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--white);
+    }
+
+    .stage {
+      position: relative;
+      width: min(100vw, 56.25vh);
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 18%, rgba(0, 141, 255, .33), transparent 18%),
+        radial-gradient(circle at 30% 68%, rgba(0, 190, 255, .20), transparent 24%),
+        linear-gradient(145deg, #01040a 0%, #061220 55%, #02060d 100%);
+      border: 1px solid rgba(80, 200, 255, .35);
+      box-shadow: 0 0 50px rgba(0, 160, 255, .25);
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background-image:
+        linear-gradient(rgba(0, 170, 255, .10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 170, 255, .10) 1px, transparent 1px);
+      background-size: 72px 72px;
+      transform: perspective(700px) rotateX(58deg) translateY(18%);
+      animation: gridMove 10s linear infinite;
+      opacity: .42;
+    }
+
+    .logo {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      translate: -50% 0;
+      width: 72%;
+      text-align: center;
+      animation: logoIntro 60s linear both;
+    }
+
+    .av {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(64px, 14vw, 148px);
+      font-weight: 900;
+      line-height: .78;
+      letter-spacing: -8px;
+      text-shadow: 0 0 22px rgba(0, 174, 255, .36);
+    }
+
+    .av .a { color: #f5f8fc; }
+    .av .v { color: var(--blue); }
+
+    .brand {
+      margin-top: 28px;
+      font-size: clamp(36px, 7.2vw, 78px);
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .podcast {
+      margin-top: 22px;
+      color: var(--blue);
+      font-size: clamp(24px, 4.6vw, 52px);
+      font-weight: 800;
+      letter-spacing: .38em;
+      text-indent: .38em;
+    }
+
+    .mic {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      left: 50%;
+      top: 44%;
+      translate: -50% -50%;
+      border: 5px solid var(--cyan);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 35px rgba(34, 204, 255, .75), inset 0 0 24px rgba(34, 204, 255, .16);
+      animation: pulse 2.1s ease-in-out infinite;
+    }
+
+    .mic::before {
+      content: "🎙";
+      font-size: 92px;
+      filter: drop-shadow(0 0 12px rgba(95, 231, 255, .9));
+    }
+
+    .icons {
+      position: absolute;
+      top: 18%;
+      left: 6%;
+      display: grid;
+      gap: 34px;
+      width: 200px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .iconItem {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+      opacity: 0;
+      transform: translateX(-34px);
+      animation: iconIn 60s linear both;
+    }
+
+    .iconItem:nth-child(1) { animation-delay: 4s; }
+    .iconItem:nth-child(2) { animation-delay: 10s; }
+    .iconItem:nth-child(3) { animation-delay: 17s; }
+    .iconItem:nth-child(4) { animation-delay: 23s; }
+
+    .iconSymbol {
+      color: var(--blue);
+      font-size: 52px;
+      text-shadow: 0 0 18px rgba(0, 170, 255, .75);
+    }
+
+    .wave {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 31%;
+      height: 150px;
+      background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(0, 174, 255, .95) 12px 16px, transparent 16px 31px);
+      clip-path: polygon(0 54%, 4% 45%, 8% 65%, 12% 35%, 16% 72%, 20% 28%, 24% 68%, 28% 42%, 32% 76%, 36% 24%, 40% 65%, 44% 45%, 48% 78%, 52% 30%, 56% 70%, 60% 38%, 64% 75%, 68% 26%, 72% 67%, 76% 43%, 80% 73%, 84% 35%, 88% 66%, 92% 46%, 96% 58%, 100% 54%);
+      filter: drop-shadow(0 0 18px rgba(0, 174, 255, .9));
+      opacity: .88;
+      animation: waveMove 1.15s linear infinite;
+    }
+
+    .cards {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 18%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 112px;
+      padding: 16px 12px;
+      border: 1px solid rgba(95, 231, 255, .58);
+      border-radius: 20px;
+      background: rgba(3, 12, 25, .78);
+      text-align: center;
+      font-size: 23px;
+      font-weight: 800;
+      box-shadow: 0 0 22px rgba(0, 151, 255, .18);
+      opacity: 0;
+      transform: translateY(25px) scale(.96);
+      animation: cardIn 60s linear both;
+    }
+
+    .card:nth-child(1) { animation-delay: 23s; }
+    .card:nth-child(2) { animation-delay: 26s; }
+    .card:nth-child(3) { animation-delay: 29s; }
+
+    .caption {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 7%;
+      min-height: 118px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(0, 8, 18, .78);
+      border: 1px solid rgba(95, 231, 255, .48);
+      box-shadow: 0 0 35px rgba(0, 136, 255, .25);
+      text-align: center;
+      font-size: clamp(26px, 4.8vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .caption span {
+      position: absolute;
+      opacity: 0;
+      animation: captions 60s linear infinite;
+    }
+
+    .caption span:nth-child(1) { animation-delay: 0s; }
+    .caption span:nth-child(2) { animation-delay: 4s; }
+    .caption span:nth-child(3) { animation-delay: 10s; }
+    .caption span:nth-child(4) { animation-delay: 17s; }
+    .caption span:nth-child(5) { animation-delay: 23s; }
+    .caption span:nth-child(6) { animation-delay: 31s; }
+    .caption span:nth-child(7) { animation-delay: 40s; }
+    .caption span:nth-child(8) { animation-delay: 50s; }
+    .caption span:nth-child(9) { animation-delay: 57s; }
+
+    .subscribe {
+      position: absolute;
+      left: 50%;
+      bottom: 24%;
+      translate: -50% 0;
+      padding: 22px 42px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #008cff, #00d4ff);
+      color: white;
+      font-size: 38px;
+      font-weight: 900;
+      box-shadow: 0 0 38px rgba(0, 180, 255, .72);
+      opacity: 0;
+      animation: subIn 60s linear both;
+    }
+
+    @keyframes gridMove { to { background-position: 0 72px, 72px 0; } }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes waveMove { to { background-position-x: 64px; } }
+
+    @keyframes logoIntro {
+      0% { opacity: 0; transform: scale(.88) translateY(35px); }
+      5%, 100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes iconIn {
+      0%, 4% { opacity: 0; transform: translateX(-34px); }
+      8%, 72% { opacity: 1; transform: translateX(0); }
+      76%, 100% { opacity: .72; transform: translateX(0); }
+    }
+
+    @keyframes cardIn {
+      0%, 2% { opacity: 0; transform: translateY(25px) scale(.96); }
+      5%, 60% { opacity: 1; transform: translateY(0) scale(1); }
+      70%, 100% { opacity: .86; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes captions {
+      0%, 5.8% { opacity: 0; transform: translateY(18px); }
+      7%, 13% { opacity: 1; transform: translateY(0); }
+      14.5%, 100% { opacity: 0; transform: translateY(-18px); }
+    }
+
+    @keyframes subIn {
+      0%, 82% { opacity: 0; transform: scale(.8); }
+      85%, 95% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="AL VISIO Podcast 60 soniyalik video maketi">
+    <section class="logo">
+      <div class="av"><span class="a">A</span><span class="v">V</span></div>
+      <div class="brand">AL VISIO</div>
+      <div class="podcast">PODCAST</div>
+    </section>
+
+    <aside class="icons" aria-hidden="true">
+      <div class="iconItem"><div class="iconSymbol">🧠</div><div>SUN’IY<br>INTELLEKT</div></div>
+      <div class="iconItem"><div class="iconSymbol">📈</div><div>BIZNES VA<br>DAROMAD</div></div>
+      <div class="iconItem"><div class="iconSymbol">🌐</div><div>TEXNOLOGIYA</div></div>
+      <div class="iconItem"><div class="iconSymbol">💡</div><div>INNOVATSIYA</div></div>
+    </aside>
+
+    <div class="mic" aria-hidden="true"></div>
+    <div class="wave" aria-hidden="true"></div>
+
+    <section class="cards" aria-hidden="true">
+      <div class="card">REAL<br>MISOLLAR</div>
+      <div class="card">EXPERT<br>MEHMONLAR</div>
+      <div class="card">FOYDALI<br>TAVSIYALAR</div>
+    </section>
+
+    <div class="subscribe">OBUNA BO‘LING 🔔</div>
+
+    <section class="caption" aria-live="polite">
+      <span>Assalomu alaykum! Siz AL VISIO Podcast kanalidasiz.</span>
+      <span>Sun’iy intellektni oddiy va amaliy tilda tushuntiramiz.</span>
+      <span>AI biznesda qanday daromad keltiradi?</span>
+      <span>Innovatsiyalar hayotimizni qanday o‘zgartiradi?</span>
+      <span>Real misollar, ekspert mehmonlar va foydali tavsiyalar.</span>
+      <span>Zamonaviy bilim va amaliy yo‘l xaritasi shu yerda.</span>
+      <span>AL VISIO — AI, biznes va kelajak haqida aniq suhbatlar.</span>
+      <span>Kanalga obuna bo‘ling va fikringizni izohlarda yozing.</span>
+      <span>Keyingi videoda ko‘rishguncha!</span>
+    </section>
+  </main>
+</body>
+</html>
